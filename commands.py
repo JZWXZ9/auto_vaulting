@@ -32,7 +32,7 @@ def execute_spawn_or_kill_command(file_path: str, i: int, state: str) -> bool:
         message = file.readlines()[-50:]
         result = False
         for word in message:
-            if f"{config.name_with_prefix+str(i)} " + state + " the game" in word or f"Player {config.name_with_prefix+str(i)} is already logged on" in word:
+            if f"{config.name_with_prefix+str(i)} " + state + " the game" in word.lower() or f"player {config.name_with_prefix+str(i)} is already logged on" in word.lower():
                 result = True
         return result
 
@@ -44,7 +44,7 @@ def execute_command(target_epoch: int, start: int, ) -> bool:
                 pass
             else:
                 execute_spawn_or_kill_command(file_path = config.file_path, i = i, state = "joined",
-                                              command = f'/player {config.name+str(i)} spawn at{config.position}facing{config.facing}in overworld',
+                                              command = f'/player {config.name+str(i)} spawn at{config.position}facing{config.facing}in minecraft:overworld in survival',
                                               time_2 = config.changed_time_2)
                 send_command(f'/player {config.name_with_prefix+str(i)} use')
                 execute_spawn_or_kill_command(file_path = config.file_path, i = i, state = "left",
